@@ -1,0 +1,107 @@
+# Priti-and-Sagar.-
+Wedding of Priti and Sagar 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Priti & Sagar's Wedding</title>
+    <style>
+        body { margin: 0; font-family: 'Playfair Display', serif; background: #fff5f5; scroll-behavior: smooth; }
+        
+        /* Animated Background */
+        .bg-animate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ffefef, #ffffff);
+            z-index: -1; animation: gradientMove 10s ease infinite;
+        }
+
+        /* Envelope Styles */
+        #envelope-container {
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: #2c3e50; color: white; cursor: pointer; transition: 1s;
+        }
+
+        /* Main Content - Initially Hidden */
+        #main-wedding-content { display: none; text-align: center; padding: 50px 20px; }
+        
+        .section { padding: 80px 0; border-bottom: 1px solid #eee; }
+        .names { font-size: 4rem; color: #d4af37; }
+        .countdown { font-size: 2rem; margin: 20px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+
+    <div id="envelope-container" onclick="openInvitation()">
+        <div style="text-align: center;">
+            <p>💌 You have a digital invitation</p>
+            <h1>Tap to Open</h1>
+            <p>(Lotus, Rose, and Mogra blooming...)</p>
+        </div>
+    </div>
+
+    <div id="main-wedding-content">
+        <h1 class="names">Priti & Sagar</h1>
+        <p>Are getting married!</p>
+
+        <div class="countdown" id="timer">Loading Countdown...</div>
+
+        <div class="section">
+            <h2>✨ Haldi Ceremony ✨</h2>
+            <p><strong>Date:</strong> 2nd May 2026</p>
+            <p><strong>Time:</strong> 07:00 PM</p>
+            <p><strong>Venue:</strong> Tondapur, Tal. Jamner, Dist. Jalgaon</p>
+            <button onclick="window.open('https://maps.google.com/?q=Tondapur+Jamner+Jalgaon')">View on Map</button>
+        </div>
+
+        <div class="section">
+            <h2>💍 The Wedding 💍</h2>
+            <p><strong>Date:</strong> 3rd May 2026</p>
+            <p><strong>Time:</strong> 12:35 PM</p>
+            <p><strong>Venue:</strong> Tondapur, Tal. Jamner, Dist. Jalgaon</p>
+        </div>
+
+        <div class="section">
+            <h3>A Message from the Bride</h3>
+            <p>"I can't wait to start this beautiful journey with my best friend." - Priti</p>
+            <br>
+            <h3>A Message from the Groom</h3>
+            <p>"Sagar is ready to sail into a lifetime of happiness with Priti." - Sagar</p>
+        </div>
+
+        <div class="section">
+            <h2>📸 Guest Gallery</h2>
+            <input type="file" id="photoUpload" multiple>
+            <p>Upload your favorite memories with us!</p>
+        </div>
+
+        <div class="section">
+            <h2>✅ RSVP</h2>
+            <iframe src="https://docs.google.com/forms/d/e/YOUR_GOOGLE_FORM_ID/viewform?embedded=true" width="100%" height="500" frameborder="0">Loading…</iframe>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Rabba-Song-Link.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function openInvitation() {
+            document.getElementById('envelope-container').style.display = 'none';
+            document.getElementById('main-wedding-content').style.display = 'block';
+            document.getElementById('bgMusic').play();
+        }
+
+        // Countdown Logic
+        const weddingDate = new Date("May 3, 2026 12:35:00").getTime();
+        setInterval(function() {
+            let now = new Date().getTime();
+            let distance = weddingDate - now;
+            let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("timer").innerHTML = days + "d " + hours + "h remaining";
+        }, 1000);
+    </script>
+</body>
+</html>
